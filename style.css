@@ -150,6 +150,26 @@ a {
   background: var(--bg);
 }
 
+#brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+#brand > a {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+}
+
+#brand img {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
 #topbar h1 {
   margin: 0;
   font-size: 1.1rem;
@@ -355,7 +375,13 @@ html[data-theme="contraste"] .panel {
 
 /* Pantallas pequeñas */
 @media (max-width: 480px) {
-  #topbar h1 { font-size: 1rem; }
+  #brand {
+    width: 100%;
+    justify-content: center;
+    gap: 8px;
+  }
+  #brand img { width: 40px; height: 40px; }
+  #topbar h1 { font-size: clamp(1rem, 5vw, 1.2rem); }
   .stat { font-size: 0.8rem; padding: 3px 8px; }
   .tool { width: 38px; height: 38px; }
 }
@@ -371,6 +397,17 @@ html[data-theme="contraste"] .panel {
     flex-wrap: nowrap;
     gap: 4px;
     padding: 3px 6px;
+  }
+
+  #brand {
+    width: auto;
+    flex: 0 0 auto;
+    gap: 6px;
+  }
+
+  #brand img {
+    width: 32px;
+    height: 32px;
   }
 
   #topbar h1,
